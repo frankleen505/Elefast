@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Elefast Transport &amp; Logistics — Freight, dispatched at speed</title>
+<meta name="description" content="Elefast Transport & Logistics moves road, air and ocean freight for businesses that can't afford delay, with live tracking from pickup to final mile." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700;800&family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+<div id="headerPlaceholder"></div>
+
+<main id="main">
+
+  <!-- ============ HERO ============ -->
+  <section class="hero" id="top">
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow eyebrow-light">WAYBILL — GLOBAL FREIGHT NETWORK</p>
+        <h1>Freight, dispatched<br>at <em>Elefast</em> speed.</h1>
+        <p class="hero-lede">Road, air and ocean freight for businesses that can't afford delay.
+          Book a shipment, and watch it move — live — from pickup to final mile.</p>
+        <div class="hero-actions">
+          <a href="contact.html#quote" class="btn btn-primary">Get a freight quote</a>
+          <a href="trc-details.html" class="btn btn-outline">Track a shipment</a>
+        </div>
+        <dl class="hero-stats">
+          <div><dt data-count="1240" data-suffix="+">0</dt><dd>Fleet vehicles</dd></div>
+          <div><dt data-count="38">0</dt><dd>Countries served</dd></div>
+          <div><dt data-count="99.2" data-decimals="1" data-suffix="%">0</dt><dd>On-time delivery</dd></div>
+        </dl>
+      </div>
+
+      <div class="hero-tracker" aria-label="Live shipment tracker preview">
+        <div class="tracker-card">
+          <div class="tracker-head">
+            <span class="ticket-id" id="demoWaybill">WAYBILL EF-10293847</span>
+            <span class="tracker-live"><span class="live-dot"></span>LIVE</span>
+          </div>
+          <div class="tracker-route">
+            <span class="route-point"><strong id="demoOrigin">Enugu</strong><small>Origin hub</small></span>
+            <span class="route-line">
+              <span class="route-line-fill" id="routeFill"></span>
+              <svg class="route-truck" id="routeTruck" viewBox="0 0 40 24" width="30" height="18"><rect x="1" y="6" width="20" height="10" rx="1.5" fill="currentColor"/><path d="M21 9 H30 L36 15 V16 H21 Z" fill="currentColor"/><circle cx="9" cy="19" r="3" fill="var(--ink)" stroke="currentColor" stroke-width="2"/><circle cx="30" cy="19" r="3" fill="var(--ink)" stroke="currentColor" stroke-width="2"/></svg>
+            </span>
+            <span class="route-point"><strong id="demoDest">Lagos</strong><small>Destination</small></span>
+          </div>
+          <ol class="tracker-stages" id="trackerStages">
+            <li><span class="stage-dot"></span>Order placed<time>—</time></li>
+            <li><span class="stage-dot"></span>Picked up<time>—</time></li>
+            <li><span class="stage-dot"></span>In transit<time>—</time></li>
+            <li><span class="stage-dot"></span>Out for delivery<time>—</time></li>
+            <li><span class="stage-dot"></span>Delivered<time>—</time></li>
+          </ol>
+          <p class="tracker-eta">Estimated arrival <strong id="trackerEta">—</strong></p>
+          <a href="trc-details.html" class="btn-link" style="display:inline-block;margin-top:14px;">Track your own shipment &rarr;</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ MARQUEE ============ -->
+  <div class="route-marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span>LAGOS → ACCRA</span><span>•</span>
+      <span>PORT HARCOURT → DOUALA</span><span>•</span>
+      <span>NAIROBI → DUBAI</span><span>•</span>
+      <span>LAGOS → ROTTERDAM</span><span>•</span>
+      <span>ACCRA → SHANGHAI</span><span>•</span>
+      <span>LAGOS → ACCRA</span><span>•</span>
+      <span>PORT HARCOURT → DOUALA</span><span>•</span>
+      <span>NAIROBI → DUBAI</span><span>•</span>
+      <span>LAGOS → ROTTERDAM</span><span>•</span>
+      <span>ACCRA → SHANGHAI</span><span>•</span>
+    </div>
+  </div>
+
+  <!-- ============ SERVICES PREVIEW ============ -->
+  <section class="section" id="services">
+    <div class="section-inner">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">MANIFEST — OUR SERVICES</p>
+          <h2 class="section-title">However it needs to move, we've got a lane for it.</h2>
+        </div>
+        <a href="services.html" class="btn btn-outline">View all services</a>
+      </div>
+      <div class="service-grid" id="servicesGrid"></div>
+    </div>
+  </section>
+
+  <!-- ============ STATS BAND ============ -->
+  <section class="stats-band">
+    <div class="section-inner stats-grid">
+      <div class="stat"><dt data-count="1240" data-suffix="+">0</dt><dd>Fleet vehicles</dd></div>
+      <div class="stat"><dt data-count="38">0</dt><dd>Countries served</dd></div>
+      <div class="stat"><dt data-count="99.2" data-decimals="1" data-suffix="%">0</dt><dd>On-time delivery</dd></div>
+      <div class="stat"><dt data-count="24" data-suffix="/7">0</dt><dd>Dispatch support</dd></div>
+    </div>
+  </section>
+
+  <!-- ============ HOW IT WORKS PREVIEW ============ -->
+  <section class="section">
+    <div class="section-inner">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow">DISPATCH SEQUENCE</p>
+          <h2 class="section-title">From booking to doorstep, in four moves.</h2>
+        </div>
+        <a href="how-it-work.html" class="btn btn-outline">See the full process</a>
+      </div>
+      <ol class="steps">
+        <li class="reveal"><span class="step-num">01</span><h3>Book your shipment</h3><p>Tell us what's moving. You get a quote and a waybill number in minutes.</p></li>
+        <li class="reveal"><span class="step-num">02</span><h3>We collect the cargo</h3><p>A driver or courier picks up on the window you booked.</p></li>
+        <li class="reveal"><span class="step-num">03</span><h3>Live transit tracking</h3><p>Follow the route in real time, checkpoint by checkpoint.</p></li>
+        <li class="reveal"><span class="step-num">04</span><h3>Delivered &amp; confirmed</h3><p>Proof of delivery lands in your inbox the moment it's signed for.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ============ NETWORK / HUBS ============ -->
+  <section class="section" id="network">
+    <div class="section-inner">
+      <p class="eyebrow">COVERAGE — HUB NETWORK</p>
+      <h2 class="section-title">Eight hubs. One dispatch board.</h2>
+      <div class="hub-grid" id="hubGrid"></div>
+    </div>
+  </section>
+
+  <!-- ============ TESTIMONIALS PREVIEW ============ -->
+  <section class="section section-dark" id="testimonials">
+    <div class="section-inner">
+      <div class="section-head">
+        <div>
+          <p class="eyebrow eyebrow-light">DELIVERY CONFIRMATIONS</p>
+          <h2 class="section-title section-title-light">What shippers say once it arrives.</h2>
+        </div>
+        <a href="testimonial.html" class="btn btn-outline">Read all testimonials</a>
+      </div>
+      <div class="testimonial-slider">
+        <button class="slider-btn" id="prevTestimonial" aria-label="Previous testimonial">&larr;</button>
+        <div class="testimonial-track-wrap">
+          <div class="testimonial-track" id="testimonialTrack"></div>
+        </div>
+        <button class="slider-btn" id="nextTestimonial" aria-label="Next testimonial">&rarr;</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CTA BANNER ============ -->
+  <section class="section cta-banner">
+    <div class="section-inner cta-banner-inner">
+      <div>
+        <p class="eyebrow">READY TO SHIP?</p>
+        <h2 class="section-title">Tell us what's moving, and we'll dispatch it.</h2>
+      </div>
+      <a href="contact.html#quote" class="btn btn-primary">Get a freight quote</a>
+    </div>
+  </section>
+
+</main>
+
+<div id="footerPlaceholder"></div>
+
+<script src="js/store.js"></script>
+<script src="js/icons.js"></script>
+<script src="js/layout.js"></script>
+<script src="js/script.js"></script>
+</body>
+</html>

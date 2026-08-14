@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Contact &amp; Get a Quote — Elefast Transport &amp; Logistics</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700;800&family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+<div id="headerPlaceholder"></div>
+
+<main id="main">
+
+  <section class="page-hero">
+    <div class="section-inner">
+      <p class="breadcrumb"><a href="index.html">Home</a><span class="sep">/</span>Contact</p>
+      <h1>Contact &amp; Get a Quote</h1>
+    </div>
+  </section>
+
+  <section class="section" id="quote">
+    <div class="section-inner quote-grid">
+      <div>
+        <p class="eyebrow">GET A QUOTE</p>
+        <h2 class="section-title">Tell us what's moving.</h2>
+        <p class="section-lede">Fill this in and a dispatcher gets back to you within one business day with a rate and a route.</p>
+        <ul class="contact-list">
+          <li><strong>Head office</strong><span>no 44 Independence Layout, Enugu</span></li>
+          <li><strong>Dispatch line</strong><span>+234 704 527 9249</span></li>
+          <li><strong>Email</strong><span>franklinchiazam@gmail.com</span></li>
+          <li><strong>Hours</strong><span>Mon – Sat: 8am – 5pm. Dispatch support runs 24/7.</span></li>
+        </ul>
+      </div>
+
+      <form class="quote-form" id="quoteForm" novalidate>
+        <div class="form-row">
+          <label for="qName">Full name</label>
+          <input type="text" id="qName" required>
+          <span class="form-error" data-for="qName"></span>
+        </div>
+        <div class="form-row">
+          <label for="qEmail">Email</label>
+          <input type="email" id="qEmail" required>
+          <span class="form-error" data-for="qEmail"></span>
+        </div>
+        <div class="form-row form-row-split">
+          <div>
+            <label for="qOrigin">Origin</label>
+            <input type="text" id="qOrigin" placeholder="City" required>
+            <span class="form-error" data-for="qOrigin"></span>
+          </div>
+          <div>
+            <label for="qDest">Destination</label>
+            <input type="text" id="qDest" placeholder="City" required>
+            <span class="form-error" data-for="qDest"></span>
+          </div>
+        </div>
+        <div class="form-row">
+          <label for="qMode">Mode</label>
+          <select id="qMode">
+            <option>Road Freight</option>
+            <option>Air Freight</option>
+            <option>Ocean Freight</option>
+            <option>Warehousing &amp; Fulfillment</option>
+            <option>Not sure yet</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <label for="qNotes">Shipment details</label>
+          <textarea id="qNotes" rows="3" placeholder="Weight, dimensions, cargo type…"></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Request a quote</button>
+        <p class="form-success" id="formSuccess" hidden>Quote request received — a dispatcher will reach out within one business day.</p>
+      </form>
+    </div>
+  </section>
+
+</main>
+
+<div id="footerPlaceholder"></div>
+
+<script src="js/store.js"></script>
+<script src="js/icons.js"></script>
+<script src="js/layout.js"></script>
+<script src="js/script.js"></script>
+</body>
+</html>

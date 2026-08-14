@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Elefast Transport &amp; Logistics — Admin</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700;800&family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/admin.css">
+</head>
+<body class="admin-body">
+
+<!-- ============ LOGIN SCREEN ============ -->
+<div class="login-wrap" id="loginScreen">
+  <div class="login-card">
+    <div class="login-mark">
+      <svg viewBox="0 0 40 40" width="30" height="30"><path d="M3 22 L14 22 L18 14 L26 14 L30 22 L37 22 L37 27 L3 27 Z" fill="currentColor"/><circle cx="12" cy="30" r="4" fill="var(--ink)" stroke="currentColor" stroke-width="2.5"/><circle cx="29" cy="30" r="4" fill="var(--ink)" stroke="currentColor" stroke-width="2.5"/></svg>
+    </div>
+    <p class="eyebrow eyebrow-light">DISPATCH OFFICE — STAFF ONLY</p>
+    <h1>Elefast Admin</h1>
+    <p class="login-lede">Sign in to manage shipments, site content and incoming requests.</p>
+    <form id="loginForm">
+      <div class="form-row">
+        <label for="loginUsername">Username</label>
+        <input type="text" id="loginUsername" autocomplete="username" required>
+      </div>
+      <div class="form-row">
+        <label for="loginPassword">Password</label>
+        <input type="password" id="loginPassword" autocomplete="current-password" required>
+      </div>
+      <p class="form-error" id="loginError"></p>
+      <button type="submit" class="btn btn-primary btn-block">Sign in</button>
+    </form>
+    <div class="demo-note">Demo login — <strong>admin</strong> / <strong>admin123</strong></div>
+    <a href="index.html" class="back-to-site">&larr; Back to the site</a>
+  </div>
+</div>
+
+<!-- ============ DASHBOARD ============ -->
+<div class="dashboard" id="dashboard" hidden>
+
+  <header class="admin-topbar">
+    <div class="admin-topbar-inner">
+      <a href="index.html" class="logo">
+        <span class="logo-mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40" width="26" height="26"><path d="M3 22 L14 22 L18 14 L26 14 L30 22 L37 22 L37 27 L3 27 Z" fill="currentColor"/><circle cx="12" cy="30" r="4" fill="var(--ink)" stroke="currentColor" stroke-width="2.5"/><circle cx="29" cy="30" r="4" fill="var(--ink)" stroke="currentColor" stroke-width="2.5"/></svg>
+        </span>
+        <span class="logo-text">ELEFAST<span class="logo-sub">ADMIN</span></span>
+      </a>
+      <button class="btn btn-outline btn-sm" id="logoutBtn">Sign out</button>
+    </div>
+  </header>
+
+  <div class="admin-shell">
+    <nav class="admin-tabs" id="adminTabs">
+      <button data-tab="dashboard" class="active">Dashboard</button>
+      <button data-tab="shipments">Shipments</button>
+      <button data-tab="services">Services</button>
+      <button data-tab="testimonials">Testimonials</button>
+      <button data-tab="hubs">Hubs</button>
+      <button data-tab="quotes">Quote requests <span class="tab-badge" id="quoteBadge" hidden>0</span></button>
+      <button data-tab="subscribers">Subscribers</button>
+      <button data-tab="settings">Settings</button>
+    </nav>
+
+    <main class="admin-content">
+
+      <!-- DASHBOARD -->
+      <section class="admin-panel" data-panel="dashboard">
+        <div class="panel-head">
+          <div>
+            <p class="eyebrow">OVERVIEW</p>
+            <h2 id="dashboardGreeting">Welcome back</h2>
+          </div>
+        </div>
+        <div class="dash-grid">
+          <div class="dash-card">
+            <span class="dash-label">Active shipments</span>
+            <span class="dash-value" id="dashShipments">0</span>
+            <span class="dash-sub" id="dashShipmentsSub">—</span>
+          </div>
+          <div class="dash-card">
+            <span class="dash-label">In transit</span>
+            <span class="dash-value" id="dashInTransit">0</span>
+            <span class="dash-sub">currently moving</span>
+          </div>
+          <div class="dash-card">
+            <span class="dash-label">Quote requests</span>
+            <span class="dash-value" id="dashQuotes">0</span>
+            <span class="dash-sub">awaiting a dispatcher</span>
+          </div>
+          <div class="dash-card">
+            <span class="dash-label">Subscribers</span>
+            <span class="dash-value" id="dashSubscribers">0</span>
+            <span class="dash-sub">on the mailing list</span>
+          </div>
+        </div>
+
+        <div class="dash-lower">
+          <div class="dash-panel">
+            <h3>Recent quote requests</h3>
+            <ul class="dash-list" id="dashRecentQuotes"></ul>
+          </div>
+          <div class="dash-panel">
+            <h3>Shipments in transit</h3>
+            <ul class="dash-list" id="dashRecentShipments"></ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- SHIPMENTS -->
+      <section class="admin-panel" data-panel="shipments" hidden>
+        <div class="panel-head">
+          <div>
+            <p class="eyebrow">LIVE MANIFEST</p>
+            <h2>Shipments</h2>
+          </div>
+          <button class="btn btn-primary" id="addShipmentBtn">Add shipment</button>
+        </div>
+        <div class="table-wrap">
+          <table class="admin-table">
+            <thead><tr><th>Waybill</th><th>Route</th><th>Stage</th><th>ETA</th><th></th></tr></thead>
+            <tbody id="shipmentsBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- SERVICES -->
+      <section class="admin-panel" data-panel="services" hidden>
+        <div class="panel-head">
+          <div>
+            <p class="eyebrow">SITE CONTENT</p>
+            <h2>Services</h2>
+          </div>
+          <button class="btn btn-primary" id="addServiceBtn">Add service</button>
+        </div>
+        <div class="table-wrap">
+          <table class="admin-table">
+            <thead><tr><th>Code</th><th>Icon</th><th>Title</th><th>Description</th><th></th></tr></thead>
+            <tbody id="servicesBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- TESTIMONIALS -->
+      <section class="admin-panel" data-panel="testimonials" hidden>
+        <div class="panel-head">
+          <div>
+            <p class="eyebrow">SITE CONTENT</p>
+            <h2>Testimonials</h2>
+          </div>
+          <button class="btn btn-primary" id="addTestimonialBtn">Add testimonial</button>
+        </div>
+        <div class="table-wrap">
+          <table class="admin-table">
+            <thead><tr><th>Quote</th><th>Name</th><th>Company</th><th></th></tr></thead>
+            <tbody id="testimonialsBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- HUBS -->
+      <section class="admin-panel" data-panel="hubs" hidden>
+        <div class="panel-head">
+          <div>
+            <p class="eyebrow">SITE CONTENT</p>
+            <h2>Network hubs</h2>
+          </div>
+          <button class="btn btn-primary" id="addHubBtn">Add hub</button>
+        </div>
+        <div class="table-wrap">
+          <table class="admin-table">
+            <thead><tr><th>Code</th><th>City</th><th></th></tr></thead>
+            <tbody id="hubsBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- QUOTE REQUESTS -->
+      <section class="admin-panel" data-panel="quotes" hidden>
+        <div class="panel-head">
+          <div>
+            <p class="eyebrow">INBOUND</p>
+            <h2>Quote requests</h2>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="admin-table">
+            <thead><tr><th>Submitted</th><th>Name</th><th>Route</th><th>Mode</th><th>Contact</th><th></th></tr></thead>
+            <tbody id="quotesBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- SUBSCRIBERS -->
+      <section class="admin-panel" data-panel="subscribers" hidden>
+        <div class="panel-head">
+          <div>
+            <p class="eyebrow">INBOUND</p>
+            <h2>Newsletter subscribers</h2>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="admin-table">
+            <thead><tr><th>Email</th><th>Subscribed</th><th></th></tr></thead>
+            <tbody id="subscribersBody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- SETTINGS -->
+      <section class="admin-panel" data-panel="settings" hidden>
+        <div class="panel-head">
+          <div>
+            <p class="eyebrow">ACCOUNT</p>
+            <h2>Settings</h2>
+          </div>
+        </div>
+        <form class="settings-form" id="settingsForm">
+          <div class="form-row">
+            <label for="stCurrentPassword">Current password</label>
+            <input type="password" id="stCurrentPassword" required>
+          </div>
+          <div class="form-row">
+            <label for="stUsername">New username</label>
+            <input type="text" id="stUsername" placeholder="Leave as-is to keep current">
+          </div>
+          <div class="form-row">
+            <label for="stNewPassword">New password</label>
+            <input type="password" id="stNewPassword" placeholder="Leave blank to keep current">
+          </div>
+          <p class="form-error" id="settingsError"></p>
+          <p class="form-success" id="settingsSuccess" hidden>Settings updated.</p>
+          <button type="submit" class="btn btn-primary">Save changes</button>
+        </form>
+      </section>
+
+    </main>
+  </div>
+</div>
+
+<!-- ============ MODAL (shared add/edit form) ============ -->
+<div class="modal-overlay" id="modalOverlay" hidden>
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3 id="modalTitle">Add item</h3>
+      <button class="modal-close" id="modalClose" aria-label="Close">&times;</button>
+    </div>
+    <form id="modalForm">
+      <div id="modalFields"></div>
+      <p class="form-error" id="modalError"></p>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-outline" id="modalCancel">Cancel</button>
+        <button type="submit" class="btn btn-primary" id="modalSave">Save</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- ============ CONFIRM DIALOG ============ -->
+<div class="modal-overlay" id="confirmOverlay" hidden>
+  <div class="modal-box modal-box-sm">
+    <h3 id="confirmTitle">Remove this item?</h3>
+    <p id="confirmBody" class="confirm-body">This can't be undone.</p>
+    <div class="modal-actions">
+      <button type="button" class="btn btn-outline" id="confirmCancel">Cancel</button>
+      <button type="button" class="btn btn-danger" id="confirmOk">Remove</button>
+    </div>
+  </div>
+</div>
+
+<script src="js/store.js"></script>
+<script src="js/icons.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>
